@@ -14,8 +14,6 @@ layout: default
 
 {% include heading.html title=site.name meta=meta actions=actions %}
 
-{% include sky.html %}
-
 <div class="home-grid">
   <div class="prose has-lede" id="about">
 {{ content }}
@@ -29,15 +27,24 @@ layout: default
     {%- if site.github != "" %}<a class="chip" href="{{ site.github }}">GitHub ↗</a>{% endif -%}
   {%- endcapture -%}
   {%- assign latest = site.musings | last -%}
+  {%- assign now_line = site.now | default: "" | strip -%}
 
-  {%- if profiles != "" or latest %}
-  <aside class="panel" aria-label="Elsewhere and latest">
+  {%- if now_line != "" or profiles != "" or latest %}
+  <aside class="panel" aria-label="Now, elsewhere and latest">
+    {%- if now_line != "" %}
+    <div class="group">
+      <p class="caps">Now</p>
+      <p class="now">{{ now_line }}</p>
+    </div>
+    {%- endif %}
     {%- if profiles != "" %}
-    <p class="caps">Elsewhere</p>
-    <div class="chips">{{ profiles }}</div>
+    <div class="group">
+      <p class="caps">Elsewhere</p>
+      <div class="chips">{{ profiles }}</div>
+    </div>
     {%- endif %}
     {%- if latest %}
-    <div class="group{% if profiles == "" %} first{% endif %}">
+    <div class="group">
       <p class="caps">Latest musing · {{ latest.date | date: "%b %-d, %Y" }}</p>
       <a class="latest" href="{{ latest.url | relative_url }}">{{ latest.title }}</a>
       {%- if latest.summary %}

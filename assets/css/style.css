@@ -10,7 +10,7 @@
   color-scheme: dark;
 
   --night:    #101521;  /* page background */
-  --deep:     #0b1323;  /* inside the sky */
+  --deep:     #0b1323;  /* behind pictures */
   --panel:    #171e2d;  /* cards */
   --hover:    #1d273a;
   --line:     #354057;  /* hairlines */
@@ -27,19 +27,14 @@
   --width: 1120px;
 }
 
-/* One colour per section, in menu order (Weaver's idea / project / reference). */
-[data-i="0"] { --dot: #c2d0ff; }
-[data-i="1"] { --dot: #94cbdc; }
-[data-i="2"] { --dot: #c3b6ff; }
-[data-i="3"] { --dot: #d7b2a4; }
-[data-i="4"] { --dot: #d5dbff; }
-[data-i="5"] { --dot: #a9d6bd; }
-
 /* ------------------------------------------------------------------ base */
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 80px;  /* links to a heading stop below the top bar */
+}
 
 body {
   margin: 0;
@@ -77,26 +72,37 @@ a, button { touch-action: manipulation; }
 
 /* ---------------------------------------------------------------- header */
 
-.top { border-bottom: 1px solid var(--line); background: #101521cf; }
+/* A plain top bar: your name on the left, the sections on the right. On
+   wider screens it stays pinned to the top while the page scrolls. */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: #101521eb;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
 
 .top-in {
   width: min(90%, var(--width));
-  min-height: 69px;
+  min-height: 64px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 28px;
+  column-gap: 28px;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 8px 0;  /* room to breathe if the bar wraps onto two lines */
   color: var(--text);
   text-decoration: none;
-  font: 600 23px/1.1 var(--serif);
+  font: 600 22px/1.1 var(--serif);
   letter-spacing: -0.04em;
 }
 
@@ -113,34 +119,25 @@ a, button { touch-action: manipulation; }
 .brand:hover .mark { transform: rotate(22.5deg); }
 
 .nav {
+  align-self: stretch;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 24px;
-  font: 12px/1.5 var(--mono);
-  letter-spacing: 0.045em;
+  column-gap: 30px;
+  font: 500 15px/1.2 var(--sans);
 }
 
 .nav a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 0;
-  color: #9ba8c0;
+  padding: 10px 0;
+  margin-bottom: -1px;  /* the underline sits on the bar's bottom edge */
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
-}
-.nav a::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--dot, var(--glow));
-  opacity: 0.5;
+  transition: color 0.15s;
 }
 .nav a:hover { color: var(--text); }
-.nav a:hover::before { opacity: 1; }
-.nav a[aria-current="page"] { color: #ecf0ff; border-bottom-color: #a6b4eb; }
-.nav a[aria-current="page"]::before { opacity: 1; box-shadow: 0 0 9px var(--dot, var(--glow)); }
+.nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
 
 /* -------------------------------------------------------- page headings */
 
@@ -218,152 +215,6 @@ h1 .dot { color: var(--accent); }
 }
 .edit-bar a { color: #fff; margin-left: 6px; }
 
-/* ---------------------------------------------------------- the night sky */
-
-.sky {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  height: clamp(340px, 34vw, 430px);
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: radial-gradient(ellipse at 62% 49%, #394468, #13213b 48%, #0b1221 87%);
-  color: #e2eaff;
-}
-
-.cloud {
-  position: absolute;
-  inset: -10%;
-  z-index: -1;
-  pointer-events: none;
-  background: url("../img/sky.webp") 50% 50% / cover no-repeat;
-  opacity: 0.8;
-  animation: drift 100s ease-in-out infinite alternate;
-}
-
-@keyframes drift {
-  from { transform: rotate(-3deg) scale(1.03) translate(-1%, 1%); }
-  to   { transform: rotate(4deg) scale(1.12) translate(1%, -1%); }
-}
-
-.sky-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sky-lines line { stroke: #536381; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.sky-lines line.faint { stroke: #4a5874; stroke-width: 1; stroke-dasharray: 2 4; }
-
-.sky-head, .sky-foot {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  z-index: 3;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  font: 11px/1.5 var(--mono);
-  letter-spacing: 0.045em;
-  color: #e3ebff;
-  text-shadow: 0 1px 5px #0a1227;
-  pointer-events: none;
-}
-.sky-head { top: 15px; }
-.sky-foot { bottom: 15px; }
-.sky-head i {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #adbafc;
-  box-shadow: 0 0 8px #adbafc;
-  margin-right: -7px;
-}
-
-.key::before {
-  content: "";
-  display: inline-block;
-  vertical-align: middle;
-  border-radius: 50%;
-  margin: -2px 7px 0 0;
-}
-.key.paper::before { width: 7px; height: 7px; background: #d7b2a4; }
-.key.spark::before { width: 4px; height: 4px; background: #e4ecff; box-shadow: 0 0 5px #d0d6ff; }
-
-.node {
-  position: absolute;
-  z-index: 2;
-  width: 46px;
-  height: 46px;
-  transform: translate(-50%, -50%);
-  color: #eef3ff;
-  text-decoration: none;
-}
-.node svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.node .ring { fill: none; stroke: var(--dot); stroke-width: 1; opacity: 0.34; transition: stroke-width 0.2s, opacity 0.2s; }
-.node .core { fill: var(--dot); }
-.node .halo { fill: #202b43; stroke: var(--dot); stroke-dasharray: 2 5; }
-.node:hover .ring, .node:focus-visible .ring { stroke-width: 4; opacity: 1; }
-.node:focus-visible { outline: none; }
-
-.node span {
-  position: absolute;
-  top: calc(100% - 3px);
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font: 17px/1.2 var(--serif);
-  text-shadow: 0 0 3px #0b1323, 0 0 3px #0b1323, 0 0 8px #0b1323, 0 1px 10px #0b1323;
-}
-
-.node.hub { width: 62px; height: 62px; }
-.node.hub span { top: calc(100% + 1px); font-size: 22px; letter-spacing: -0.01em; }
-
-.sat {
-  position: absolute;
-  z-index: 1;
-  width: 22px;
-  height: 22px;
-  margin: -11px 0 0 -11px;
-  display: grid;
-  place-items: center;
-}
-.sat i { display: block; border-radius: 50%; }
-.sat.paper i {
-  width: 7px;
-  height: 7px;
-  background: #d7b2a4;
-  box-shadow: 0 0 0 4px #d7b2a422;
-}
-.sat.spark i {
-  width: 4.4px;
-  height: 4.4px;
-  background: #e4ecff;
-  box-shadow: 0 0 0 4px #b9caff2e, 0 0 8px 2px #b9caff55;
-  animation: twinkle 6s ease-in-out infinite;
-  animation-delay: var(--d, 0s);
-}
-.sat:hover i { box-shadow: 0 0 0 5px #e5ebffaa, 0 0 12px 3px #b9caff88; }
-
-@keyframes twinkle { 50% { opacity: 0.45; } }
-
-.tip {
-  position: absolute;
-  bottom: calc(100% + 4px);
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 240px;
-  width: max-content;
-  padding: 5px 9px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #171f30f2;
-  font: 12px/1.35 var(--sans);
-  color: var(--text);
-  text-align: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s;
-}
-.sat:hover .tip { opacity: 1; }
-
 /* ------------------------------------------------------------- home page */
 
 .home-grid {
@@ -371,9 +222,8 @@ h1 .dot { color: var(--accent); }
   grid-template-columns: minmax(0, 1.85fr) minmax(250px, 1fr);
   align-items: start;
   gap: 32px 64px;
-  margin-top: 48px;
+  margin-top: 8px;
 }
-#about { scroll-margin-top: 24px; }
 
 .panel {
   padding: 23px;
@@ -394,8 +244,9 @@ h1 .dot { color: var(--accent); }
 }
 .chip:hover { border-color: #4b5978; background: #273248; }
 
-.group { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
-.group.first { margin-top: 0; padding-top: 0; border-top: 0; }
+.group + .group { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+.now { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.55; }
 
 .latest {
   display: block;
@@ -690,19 +541,18 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 /* ------------------------------------------------------------ small screens */
 
 @media (max-width: 830px) {
-  .home-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 36px; }
+  .home-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .panel { max-width: 42rem; }
 }
 
 @media (max-width: 650px) {
-  .top-in { min-height: 0; padding: 14px 0 6px; }
-  .brand { font-size: 21px; }
-  .nav { width: 100%; justify-content: space-between; gap: 4px 12px; }
+  html { scroll-padding-top: 0; }
+  .top { position: static; }  /* on phones the bar scrolls away with the page */
+  .brand { padding: 12px 0 4px; font-size: 21px; }
+  .nav { width: 100%; justify-content: space-between; column-gap: 12px; }
+  .nav a { padding: 12px 0 10px; }
   .heading { padding: 30px 0 22px; }
   .button { font-size: 14px; padding: 10px 13px; }
-  .sky { height: 390px; }
-  .node span { font-size: 15.5px; }
-  .node.hub span { font-size: 19px; }
   .prose { font-size: 16.5px; }
   .journal > li { grid-template-columns: minmax(0, 1fr) 18px; gap: 4px 12px; }
   .journal > li > .when { grid-column: 1 / -1; }
@@ -716,8 +566,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cloud, .sat.spark i { animation: none; }
-  .mark, .photo img, .node .ring { transition: none; }
+  .mark, .photo img, .nav a { transition: none; }
 }
 
 /* ------------------------------------------------------------------ print */
@@ -725,7 +574,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 @media print {
   :root { color-scheme: light; }
   body { background: #fff; color: #000; }
-  .top, .foot, .sky, .actions, .pager, .edit-bar, .panel { display: none !important; }
+  .top, .foot, .actions, .pager, .edit-bar, .panel { display: none !important; }
   .prose, .reading, .thought, .entry-sub, .meta, .when, .standfirst { color: #000 !important; }
   .has-lede > p:first-child, h1, h2, h3, .entry-title { color: #000; }
   a { color: #000 !important; }

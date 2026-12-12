@@ -8,8 +8,8 @@ tagline: "Theoretical physicist"
 institution: "Your department, your university"
 email: "you@example.edu"
 
-# One line about what you are up to. It glows in the corner of the night sky
-# on the home page. Leave it as "" and the sky just says what it is.
+# One line about what you are up to, like "Visiting CERN until March". It
+# appears in the box beside your About text. Leave it as "" to hide it.
 now: ""
 
 # The CV button appears once a PDF with this name is in the assets/files folder.

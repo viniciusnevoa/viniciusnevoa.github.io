@@ -3,7 +3,7 @@ title: "How to write a musing"
 summary: "Everything about writing these, in one place. Delete this file once you have read it."
 ---
 
-Each musing is one file in the `_musings` folder. They are listed on the Musings page newest first, and each one becomes a small spark in the night sky on the home page.
+Each musing is one file in the `_musings` folder. They are listed on the Musings page newest first, and the newest one also appears on the home page.
 
 ## Starting one
 

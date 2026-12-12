@@ -99,9 +99,9 @@ Dated pictures come first, newest first. To change a caption, rename the file. T
 
 To keep the page light, upload pictures about 2000 pixels across, as JPEG (iPhone HEIC files don't show in most browsers). Photos straight from a phone usually record where they were taken. If that matters, switch it off when exporting. On an iPhone: *Share → Options → Location* off.
 
-## The night sky on the home page
+## The box beside About
 
-It draws itself from the site. Each section is a node, each paper is a dot circling Research, and each musing is a spark around Musings. Hovering shows the title, and clicking opens it. The line in the corner is `now:` in `_config.yml`.
+It fills itself in: the `now:` line from `_config.yml` (if you set one), your profile links, and your latest musing.
 
 ## Your CV
 
@@ -120,7 +120,7 @@ nav_order: 5
 Your text here.
 ```
 
-It joins the menu and the sky by itself. `nav_order` sets its place. Deleting that line takes a page out of the menu without deleting it.
+It joins the top bar by itself. `nav_order` sets its place. Deleting that line takes a page out of the top bar without deleting it.
 
 ## Going public
 

@@ -72,7 +72,7 @@
         {%- elsif s.url != "/" and page.url contains s.url -%}
           {%- assign here = true -%}
         {%- endif %}
-      <a href="{{ s.url | relative_url }}" data-i="{{ forloop.index0 | modulo: 6 }}"{% if here %} aria-current="page"{% endif %}>{{ s.nav_title | default: s.title }}</a>
+      <a href="{{ s.url | relative_url }}"{% if here %} aria-current="page"{% endif %}>{{ s.nav_title | default: s.title }}</a>
       {%- endfor %}
     </nav>
   </div>
