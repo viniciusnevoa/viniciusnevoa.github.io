@@ -1,39 +1,66 @@
-# ---------------------------------------------------------------------------
-# YOUR DETAILS — edit these, then everything on the site updates.
-# Keep the quotation marks. Leave a value as "" to hide it.
-# ---------------------------------------------------------------------------
-
-# While you are still writing, leave this as true and search engines will stay away.
-# Change it to false when the site is ready to be found.
-draft: true
+# ============================================================================
+#  YOUR DETAILS — change these and every page updates.
+#  Keep the quotation marks. Set anything to "" to hide it.
+# ============================================================================
 
 name: "Vinicius Nevoa"
-role: "Theoretical physicist"
+tagline: "Theoretical physicist"
 institution: "Your department, your university"
 email: "you@example.edu"
 
-# Profile links shown in the sidebar. Delete a line to hide that link.
+# One line about what you are up to. It glows in the corner of the night sky
+# on the home page. Leave it as "" and the sky just says what it is.
+now: ""
+
+# The CV button appears once a PDF with this name is in the assets/files folder.
+cv_file: "cv.pdf"
+
+# Profile links, shown on the home page and at the foot of every page.
 inspire: "https://inspirehep.net/authors/000000"
 arxiv: "https://arxiv.org/a/yourname_1"
 scholar: ""
 orcid: ""
+github: ""
 
-# The name of your CV file inside assets/files/ — or "" to hide the CV link.
-cv_file: "cv.pdf"
+# While this says true, search engines are asked to stay away.
+# Change it to false when you are ready to be found.
+draft: true
 
-# ---------------------------------------------------------------------------
-# TECHNICAL SETTINGS — you can ignore everything below this line.
-# ---------------------------------------------------------------------------
+# ============================================================================
+#  TECHNICAL SETTINGS — nothing below here needs changing.
+# ============================================================================
 
-title: "Vinicius Nevoa"
-description: "Vinicius Nevoa, theoretical physicist working on string theory."
 url: "https://viniciusnevoa.github.io"
 baseurl: ""
+repository: "viniciusnevoa/viniciusnevoa.github.io"
+branch: "main"
 
-permalink: /writing/:title/
+# No GitHub Pages theme: the design is all in _layouts and assets/css.
+theme: null
 
-kramdown:
-  math_engine: null
+permalink: pretty
+future: true
+
+collections:
+  musings:
+    output: true
+    permalink: /musings/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: musings
+    values:
+      layout: musing
+  - scope:
+      path: "assets/gallery"
+    values:
+      gallery: true
 
 exclude:
   - README.md

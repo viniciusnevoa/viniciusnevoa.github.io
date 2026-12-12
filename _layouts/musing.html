@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | plus: 100 | divided_by: 200 | at_least: 1 -%}
+<article class="musing">
+  <header class="musing-head">
+    <p class="meta"><a href="{{ '/musings/' | relative_url }}">← Musings</a></p>
+    <h1>{{ page.title }}</h1>
+    {%- if page.summary %}
+    <p class="standfirst">{{ page.summary }}</p>
+    {%- endif %}
+    <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time> · {{ minutes }} min read</p>
+    <p class="actions"><a class="button edit-only" href="https://github.com/{{ site.repository }}/edit/{{ site.branch }}/{{ page.path }}">✎ Edit this musing</a></p>
+  </header>
+
+  <div class="prose reading">
+{{ content }}
+  </div>
+
+  {%- if page.previous or page.next %}
+  <nav class="pager" aria-label="More musings">
+    {%- if page.previous %}
+    <a class="older" href="{{ page.previous.url | relative_url }}"><span class="caps">← Older</span>{{ page.previous.title }}</a>
+    {%- endif %}
+    {%- if page.next %}
+    <a class="newer" href="{{ page.next.url | relative_url }}"><span class="caps">Newer →</span>{{ page.next.title }}</a>
+    {%- endif %}
+  </nav>
+  {%- endif %}
+</article>

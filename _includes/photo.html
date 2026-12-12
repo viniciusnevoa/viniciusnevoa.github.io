@@ -1,0 +1,40 @@
+{%- comment -%}
+  One picture in the gallery. The caption comes from the file name:
+    "2026-03-14 Orion over the river.jpg"  →  Orion over the river   (2026-03-14)
+    "orion-over-the-river.jpg"             →  Orion over the river
+  Camera names like IMG_2041.jpg get no caption.
+{%- endcomment -%}
+{%- assign f = include.file -%}
+{%- assign stem = f.basename -%}
+{%- assign when = "" -%}
+{%- assign c = stem | slice: 0 -%}
+{%- if "0123456789" contains c -%}
+  {%- assign d4 = stem | slice: 4 -%}
+  {%- assign d7 = stem | slice: 7 -%}
+  {%- if d4 == "-" and d7 == "-" -%}
+    {%- assign when = stem | slice: 0, 10 -%}
+  {%- elsif d4 == "-" -%}
+    {%- assign when = stem | slice: 0, 7 -%}
+  {%- else -%}
+    {%- assign when = stem | slice: 0, 4 -%}
+  {%- endif -%}
+  {%- assign stem = stem | remove_first: when -%}
+{%- endif -%}
+{%- assign caption = stem | replace: "_", " " | strip -%}
+{%- assign c = caption | slice: 0 -%}
+{%- if c == "-" -%}{%- assign caption = caption | remove_first: "-" | strip -%}{%- endif -%}
+{%- unless caption contains " " -%}{%- assign caption = caption | replace: "-", " " -%}{%- endunless -%}
+{%- assign c3 = caption | slice: 0, 3 | upcase -%}
+{%- if c3 == "IMG" or c3 == "DSC" or c3 == "PXL" -%}{%- assign caption = "" -%}{%- endif -%}
+{%- assign c = caption | slice: 0 -%}
+{%- assign tail = caption | slice: 1, 400 -%}
+{%- assign caption = c | upcase | append: tail -%}
+{%- assign src = f.path | relative_url | uri_escape %}
+<figure class="photo">
+  <a href="{{ src }}" data-caption="{{ caption | escape }}" data-when="{{ when }}">
+    <img src="{{ src }}" alt="{{ caption | default: 'Photograph' | escape }}" loading="lazy" decoding="async">
+  </a>
+  {%- if caption != "" or when != "" %}
+  <figcaption><span>{{ caption | escape }}</span>{% if when != "" %}<time>{{ when }}</time>{% endif %}</figcaption>
+  {%- endif %}
+</figure>

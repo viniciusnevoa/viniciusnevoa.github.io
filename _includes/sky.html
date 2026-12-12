@@ -1,0 +1,88 @@
+{%- comment -%}
+  The night sky on the home page. It draws itself from the rest of the site:
+  a node for each section in the menu, a dot for each paper in _data/papers.yml
+  (circling Research) and a spark for each musing (circling Musings).
+  Nothing in this file needs editing.
+{%- endcomment -%}
+{%- assign sections = site.pages | where_exp: "p", "p.nav_order" | sort: "nav_order" -%}
+{%- assign spots = "21,44|79,40|63,75|33,78|90,72|9,72" | split: "|" -%}
+{%- assign orbit = "0.0,-14.3|-8.2,-1.7|6.9,-12.6|-1.6,21.3|-5.1,-19.0|3.6,-23.2|4.1,23.4|-9.9,-11.0|10.6,-7.9|-5.7,23.4|-2.5,-26.9|9.7,16.2|7.9,-22.2|0.5,29.5|-8.9,-21.2|12.7,1.4|-9.9,19.7|1.7,-30.9|7.6,25.9|-13.1,-7.0|11.8,-16.1|-4.2,31.2|-5.8,-30.1|-13.4,11.4|6.7,-30.2|3.7,33.4|-12.3,-18.8|14.6,-6.0|-9.1,28.1|-1.2,-35.7|11.1,24.5|-15.3,-0.2" | split: "|" -%}
+{%- assign hx = 50 -%}
+{%- assign hy = 45 -%}
+{%- assign hub_i = 0 -%}
+{%- assign lines = "" -%}
+{%- assign k = 0 -%}
+
+{%- capture nodes -%}
+{%- for s in sections -%}
+  {%- assign i = forloop.index0 | modulo: 6 -%}
+  {%- if s.url == "/" -%}
+    {%- assign hub_i = i -%}
+    {%- continue -%}
+  {%- endif -%}
+  {%- if k >= spots.size -%}{%- break -%}{%- endif -%}
+  {%- assign xy = spots[k] | split: "," -%}
+  {%- assign k = k | plus: 1 -%}
+  {%- capture lines -%}{{ lines }}<line x1="{{ hx }}" y1="{{ hy }}" x2="{{ xy[0] }}" y2="{{ xy[1] }}"/>{%- endcapture -%}
+  {%- if s.layout == "research" -%}
+    {%- assign rx = xy[0] | plus: 0 -%}{%- assign ry = xy[1] | plus: 0 -%}{%- assign r_url = s.url -%}
+  {%- elsif s.layout == "musings" -%}
+    {%- assign mx = xy[0] | plus: 0 -%}{%- assign my = xy[1] | plus: 0 -%}
+  {%- endif %}
+  <a class="node" href="{{ s.url | relative_url }}" data-i="{{ i }}" style="left:{{ xy[0] }}%;top:{{ xy[1] }}%">
+    <svg viewBox="-23 -23 46 46" aria-hidden="true"><circle class="ring" r="14"/><circle class="core" r="8"/></svg>
+    <span>{{ s.nav_title | default: s.title }}</span>
+  </a>
+{%- endfor -%}
+{%- endcapture -%}
+
+{%- assign paper_count = 0 -%}
+{%- assign musing_count = 0 -%}
+{%- capture satellites -%}
+{%- if rx -%}
+  {%- for p in site.data.papers limit: 16 -%}
+    {%- assign o = orbit[forloop.index0] | split: "," -%}
+    {%- assign x = o[0] | plus: rx | at_least: 3 | at_most: 97 | round: 1 -%}
+    {%- assign y = o[1] | plus: ry | at_least: 15 | at_most: 85 | round: 1 -%}
+    {%- capture lines -%}{{ lines }}<line class="faint" x1="{{ rx }}" y1="{{ ry }}" x2="{{ x }}" y2="{{ y }}"/>{%- endcapture -%}
+    {%- if p.arxiv -%}
+      {%- assign href = "https://arxiv.org/abs/" | append: p.arxiv -%}
+    {%- elsif p.url -%}
+      {%- assign href = p.url -%}
+    {%- else -%}
+      {%- assign href = r_url | append: "#papers" | relative_url -%}
+    {%- endif -%}
+    {%- assign paper_count = paper_count | plus: 1 %}
+  <a class="sat paper" href="{{ href }}" style="left:{{ x }}%;top:{{ y }}%" tabindex="-1" aria-hidden="true"><i></i><span class="tip">{{ p.title }}</span></a>
+  {%- endfor -%}
+{%- endif -%}
+{%- if mx -%}
+  {%- assign musings = site.musings | reverse -%}
+  {%- for m in musings limit: 28 -%}
+    {%- assign j = forloop.index0 | plus: 1 -%}
+    {%- assign o = orbit[j] | split: "," -%}
+    {%- assign x = o[0] | times: -1.15 | plus: mx | at_least: 3 | at_most: 97 | round: 1 -%}
+    {%- assign y = o[1] | times: 1.1 | plus: my | at_least: 15 | at_most: 85 | round: 1 -%}
+    {%- assign musing_count = musing_count | plus: 1 %}
+  <a class="sat spark" href="{{ m.url | relative_url }}" style="left:{{ x }}%;top:{{ y }}%;--d:-{{ j | times: 1.7 | round: 1 }}s" tabindex="-1" aria-hidden="true"><i></i><span class="tip">{{ m.title }}</span></a>
+  {%- endfor -%}
+{%- endif -%}
+{%- endcapture -%}
+
+<section class="sky" aria-label="Map of this site">
+  <div class="cloud" aria-hidden="true"></div>
+  <svg class="sky-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{{ lines }}</svg>
+  {{- satellites -}}
+  {{- nodes }}
+  <a class="node hub" href="#about" data-i="{{ hub_i }}" style="left:{{ hx }}%;top:{{ hy }}%">
+    <svg viewBox="-31 -31 62 62" aria-hidden="true"><circle class="halo" r="29"/><circle class="ring" r="22"/><circle class="core" r="15"/></svg>
+    <span>{{ site.name }}</span>
+  </a>
+  <p class="sky-head"><i></i>{% if site.now and site.now != "" %}Now · {{ site.now }}{% else %}Map of this site{% endif %}</p>
+  {%- if paper_count > 0 or musing_count > 0 %}
+  <p class="sky-foot" aria-hidden="true">
+    {%- if paper_count > 0 %}<span class="key paper">Paper</span>{% endif -%}
+    {%- if musing_count > 0 %}<span class="key spark">Musing</span>{% endif -%}
+  </p>
+  {%- endif %}
+</section>

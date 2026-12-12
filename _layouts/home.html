@@ -1,0 +1,50 @@
+---
+layout: default
+---
+{%- capture meta -%}
+  {{ site.tagline }}{% if site.tagline != "" and site.institution != "" %} · {% endif %}{{ site.institution }}
+{%- endcapture -%}
+{%- assign cv_path = "/assets/files/" | append: site.cv_file -%}
+{%- assign cv = site.static_files | where: "path", cv_path | first -%}
+{%- capture actions -%}
+  {%- if site.email != "" %}<a class="button soft" href="mailto:{{ site.email }}">✉︎ Email</a>{% endif -%}
+  {%- if cv %}<a class="button primary" href="{{ cv.path | relative_url }}">↓ CV</a>{% endif -%}
+  <a class="button edit-only" href="https://github.com/{{ site.repository }}/edit/{{ site.branch }}/_config.yml">✎ Name &amp; links</a>
+{%- endcapture -%}
+
+{% include heading.html title=site.name meta=meta actions=actions %}
+
+{% include sky.html %}
+
+<div class="home-grid">
+  <div class="prose has-lede" id="about">
+{{ content }}
+  </div>
+
+  {%- capture profiles -%}
+    {%- if site.inspire != "" %}<a class="chip" href="{{ site.inspire }}">INSPIRE ↗</a>{% endif -%}
+    {%- if site.arxiv != "" %}<a class="chip" href="{{ site.arxiv }}">arXiv ↗</a>{% endif -%}
+    {%- if site.scholar != "" %}<a class="chip" href="{{ site.scholar }}">Google Scholar ↗</a>{% endif -%}
+    {%- if site.orcid != "" %}<a class="chip" href="{{ site.orcid }}">ORCID ↗</a>{% endif -%}
+    {%- if site.github != "" %}<a class="chip" href="{{ site.github }}">GitHub ↗</a>{% endif -%}
+  {%- endcapture -%}
+  {%- assign latest = site.musings | last -%}
+
+  {%- if profiles != "" or latest %}
+  <aside class="panel" aria-label="Elsewhere and latest">
+    {%- if profiles != "" %}
+    <p class="caps">Elsewhere</p>
+    <div class="chips">{{ profiles }}</div>
+    {%- endif %}
+    {%- if latest %}
+    <div class="group{% if profiles == "" %} first{% endif %}">
+      <p class="caps">Latest musing · {{ latest.date | date: "%b %-d, %Y" }}</p>
+      <a class="latest" href="{{ latest.url | relative_url }}">{{ latest.title }}</a>
+      {%- if latest.summary %}
+      <p class="notes">{{ latest.summary }}</p>
+      {%- endif %}
+    </div>
+    {%- endif %}
+  </aside>
+  {%- endif %}
+</div>

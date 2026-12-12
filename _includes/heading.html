@@ -1,0 +1,17 @@
+{%- comment -%}
+  The big title at the top of a page, with its small grey line underneath
+  and, on the right, buttons. Buttons marked edit-only appear only in edit mode.
+{%- endcomment -%}
+{%- assign last = include.title | slice: -1 -%}
+<div class="heading">
+  <div>
+    <h1>{{ include.title }}{% unless last == "." or last == "?" or last == "!" %}<span class="dot">.</span>{% endunless %}</h1>
+    {%- if include.meta and include.meta != "" %}
+    <p class="meta">{{ include.meta }}</p>
+    {%- endif %}
+  </div>
+  <div class="actions">
+    {{- include.actions -}}
+    <a class="button edit-only" href="https://github.com/{{ site.repository }}/edit/{{ site.branch }}/{{ page.path }}">✎ Edit page</a>
+  </div>
+</div>
