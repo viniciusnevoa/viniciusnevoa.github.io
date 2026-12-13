@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- assign site_title = site.title | default: "" | strip -%}
   {%- if page.url == "/" -%}
-    {%- assign doc_title = site.name -%}
+    {%- capture doc_title -%}{{ site.name }}{% if site_title != "" %} · {{ site_title }}{% endif %}{%- endcapture -%}
   {%- else -%}
     {%- capture doc_title -%}{{ page.title }} · {{ site.name }}{%- endcapture -%}
   {%- endif -%}
@@ -15,8 +16,8 @@
   {%- assign desc = desc | strip_html | strip_newlines | escape %}
   <title>{{ doc_title }}</title>
   <meta name="description" content="{{ desc }}">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#101521">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#c2e0f6">
   <meta property="og:title" content="{{ doc_title | escape }}">
   <meta property="og:description" content="{{ desc }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
@@ -25,6 +26,9 @@
   {%- endif %}
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {%- if site.mist %}
+  <script src="{{ '/assets/js/mist.js' | relative_url }}" defer></script>
+  {%- endif %}
   <link rel="alternate" type="application/atom+xml" title="{{ site.name | escape }} · Musings" href="{{ '/feed.xml' | relative_url }}">
   <script>
     /* Edit mode, for you only: open any page with ?edit at the end of the
@@ -53,6 +57,10 @@
 </head>
 <body>
 
+{%- if site.mist %}
+<canvas class="mist" aria-hidden="true"></canvas>
+{%- endif %}
+
 <a class="skip" href="#main">Skip to content</a>
 
 <p class="edit-bar">✎ Edit mode. The buttons open files on GitHub; your changes go live about a minute after you commit. <a href="?edit=off">Turn off</a></p>
@@ -61,7 +69,7 @@
   <div class="top-in">
     <a class="brand" href="{{ '/' | relative_url }}">
       <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6v18.8M2.6 12h18.8M5.35 5.35l13.3 13.3M18.65 5.35 5.35 18.65"/></svg>
-      <span>{{ site.name }}</span>
+      <span>{% if site_title != "" %}{{ site_title }}{% else %}{{ site.name }}{% endif %}</span>
     </a>
     <nav class="nav" aria-label="Sections">
       {%- assign sections = site.pages | where_exp: "p", "p.nav_order" | sort: "nav_order" -%}

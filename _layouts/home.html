@@ -1,46 +1,57 @@
 ---
 layout: default
 ---
-{%- capture meta -%}
-  {{ site.tagline }}{% if site.tagline != "" and site.institution != "" %} · {% endif %}{{ site.institution }}
-{%- endcapture -%}
+{%- comment -%}
+  The About page: your words in the main column, and a quiet sidebar with
+  your name, affiliation and links. Everything in the sidebar comes from
+  _config.yml, except the latest musing, which finds itself.
+{%- endcomment -%}
 {%- assign cv_path = "/assets/files/" | append: site.cv_file -%}
 {%- assign cv = site.static_files | where: "path", cv_path | first -%}
-{%- capture actions -%}
-  {%- if site.email != "" %}<a class="button soft" href="mailto:{{ site.email }}">✉︎ Email</a>{% endif -%}
-  {%- if cv %}<a class="button primary" href="{{ cv.path | relative_url }}">↓ CV</a>{% endif -%}
-  <a class="button edit-only" href="https://github.com/{{ site.repository }}/edit/{{ site.branch }}/_config.yml">✎ Name &amp; links</a>
+{%- assign advisor = site.advisor | default: "" | strip -%}
+{%- assign now_line = site.now | default: "" | strip -%}
+{%- assign latest = site.musings | last -%}
+{%- capture profiles -%}
+  {%- if site.inspire != "" %}<a class="chip" href="{{ site.inspire }}">INSPIRE ↗</a>{% endif -%}
+  {%- if site.arxiv != "" %}<a class="chip" href="{{ site.arxiv }}">arXiv ↗</a>{% endif -%}
+  {%- if site.scholar != "" %}<a class="chip" href="{{ site.scholar }}">Google Scholar ↗</a>{% endif -%}
+  {%- if site.orcid != "" %}<a class="chip" href="{{ site.orcid }}">ORCID ↗</a>{% endif -%}
+  {%- if site.github != "" %}<a class="chip" href="{{ site.github }}">GitHub ↗</a>{% endif -%}
 {%- endcapture -%}
 
-{% include heading.html title=site.name meta=meta actions=actions %}
+<div class="home">
+  <aside class="profile" aria-label="Who I am">
+    <h1 class="profile-name">{{ site.name }}</h1>
+    {%- if site.tagline != "" %}
+    <p class="profile-role">{{ site.tagline }}</p>
+    {%- endif %}
+    {%- if site.institution != "" or advisor != "" %}
+    <p class="profile-place">
+      {%- if site.institution != "" %}<span>{{ site.institution }}</span>{% endif -%}
+      {%- if advisor != "" %}<span>Advised by {{ advisor }}</span>{% endif -%}
+    </p>
+    {%- endif %}
+    <p class="actions">
+      {%- if site.email != "" %}<a class="button soft" href="mailto:{{ site.email }}">✉︎ Email</a>{% endif -%}
+      {%- if cv %}<a class="button primary" href="{{ cv.path | relative_url }}">↓ CV</a>{% endif -%}
+      <a class="button edit-only" href="https://github.com/{{ site.repository }}/edit/{{ site.branch }}/{{ page.path }}">✎ Edit page</a>
+      <a class="button edit-only" href="https://github.com/{{ site.repository }}/edit/{{ site.branch }}/_config.yml">✎ Name &amp; links</a>
+    </p>
+    {%- if profiles != "" %}
+    <div class="chips">{{ profiles }}</div>
+    {%- endif %}
+  </aside>
 
-<div class="home-grid">
   <div class="prose has-lede" id="about">
 {{ content }}
   </div>
 
-  {%- capture profiles -%}
-    {%- if site.inspire != "" %}<a class="chip" href="{{ site.inspire }}">INSPIRE ↗</a>{% endif -%}
-    {%- if site.arxiv != "" %}<a class="chip" href="{{ site.arxiv }}">arXiv ↗</a>{% endif -%}
-    {%- if site.scholar != "" %}<a class="chip" href="{{ site.scholar }}">Google Scholar ↗</a>{% endif -%}
-    {%- if site.orcid != "" %}<a class="chip" href="{{ site.orcid }}">ORCID ↗</a>{% endif -%}
-    {%- if site.github != "" %}<a class="chip" href="{{ site.github }}">GitHub ↗</a>{% endif -%}
-  {%- endcapture -%}
-  {%- assign latest = site.musings | last -%}
-  {%- assign now_line = site.now | default: "" | strip -%}
-
-  {%- if now_line != "" or profiles != "" or latest %}
-  <aside class="panel" aria-label="Now, elsewhere and latest">
+  {%- if now_line != "" or latest %}
+  <aside class="extras" aria-label="Now and latest">
     {%- if now_line != "" %}
     <div class="group">
       <p class="caps">Now</p>
       <p class="now">{{ now_line }}</p>
-    </div>
-    {%- endif %}
-    {%- if profiles != "" %}
-    <div class="group">
-      <p class="caps">Elsewhere</p>
-      <div class="chips">{{ profiles }}</div>
     </div>
     {%- endif %}
     {%- if latest %}

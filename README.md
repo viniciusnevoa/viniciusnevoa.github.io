@@ -6,7 +6,7 @@ Everything happens on github.com, in the browser. There is nothing to install. C
 
 | To change | Open |
 |---|---|
-| Your name, tagline, email, profile links, the "now" line | `_config.yml` |
+| The title in the top bar; your name, affiliation, advisor, email and profile links; the "now" line | `_config.yml` |
 | About me (the home page) | `index.md` |
 | Research | `research.md` |
 | The list of papers | `_data/papers.yml` |
@@ -16,7 +16,7 @@ Everything happens on github.com, in the browser. There is nothing to install. C
 | Your CV and other PDFs | upload into `assets/files` |
 | Colours and fonts | the top of `assets/css/style.css` |
 
-Everything else (`_layouts`, `_includes`, `404.html`, `feed.xml`) is machinery. You can leave it alone.
+Everything else (`_layouts`, `_includes`, `assets/js`, `404.html`, `feed.xml`) is machinery. You can leave it alone.
 
 ## The quickest way: edit mode
 
@@ -99,13 +99,17 @@ Dated pictures come first, newest first. To change a caption, rename the file. T
 
 To keep the page light, upload pictures about 2000 pixels across, as JPEG (iPhone HEIC files don't show in most browsers). Photos straight from a phone usually record where they were taken. If that matters, switch it off when exporting. On an iPhone: *Share → Options → Location* off.
 
-## The box beside About
+## The sidebar on the About page
 
-It fills itself in: the `now:` line from `_config.yml` (if you set one), your profile links, and your latest musing.
+Your name, tagline, institution and advisor, the Email and CV buttons, and your profile links all come from `_config.yml`. Below them come the `now:` line, if you set one, and your latest musing, which finds itself. The words at the left of the top bar, on every page, are `title:` in the same file.
+
+## The mist in the corner
+
+The swirling mist at the top right of every page is a small fluid simulation in `assets/js/mist.js`. Moving the cursor through it stirs it. It stops while it's scrolled out of sight, and stays still for visitors whose device asks for less motion. To turn it off, set `mist: false` in `_config.yml`.
 
 ## Your CV
 
-Upload it into `assets/files` as `cv.pdf` and a **CV** button appears next to your name. If you'd rather keep another file name, change `cv_file` in `_config.yml` to match.
+Upload it into `assets/files` as `cv.pdf` and a **CV** button appears under your name in the sidebar. If you'd rather keep another file name, change `cv_file` in `_config.yml` to match.
 
 ## Adding a section
 

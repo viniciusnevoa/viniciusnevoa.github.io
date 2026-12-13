@@ -3,24 +3,34 @@
 #  Keep the quotation marks. Set anything to "" to hide it.
 # ============================================================================
 
+# The words at the left of the top bar, on every page.
+title: "Your site title"
+
+# Your name and affiliation, shown in the sidebar of the About page.
 name: "Vinicius Nevoa"
 tagline: "Theoretical physicist"
-institution: "Your department, your university"
+institution: "Harvard"
+advisor: "Prof. Cumrun Vafa"   # shown as "Advised by Prof. Cumrun Vafa"
 email: "you@example.edu"
 
 # One line about what you are up to, like "Visiting CERN until March". It
-# appears in the box beside your About text. Leave it as "" to hide it.
+# appears in the sidebar of the About page. Leave it as "" to hide it.
 now: ""
 
 # The CV button appears once a PDF with this name is in the assets/files folder.
 cv_file: "cv.pdf"
 
-# Profile links, shown on the home page and at the foot of every page.
+# Profile links, shown in the sidebar of the About page and at the foot of
+# every page.
 inspire: "https://inspirehep.net/authors/000000"
 arxiv: "https://arxiv.org/a/yourname_1"
 scholar: ""
 orcid: ""
 github: ""
+
+# The swirling mist in the top corner of every page. Change to false to
+# turn it off.
+mist: true
 
 # While this says true, search engines are asked to stay away.
 # Change it to false when you are ready to be found.
