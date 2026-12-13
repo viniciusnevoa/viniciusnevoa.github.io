@@ -5,20 +5,14 @@
 #           No arXiv number? Write url: "https://..." instead, or leave both out.
 #   venue:  the journal reference, or "Preprint", or leave the line out.
 
-- title: "Title of the paper"
-  authors: "With A. Coauthor"
-  venue: "JHEP 04 (2026) 112"
-  year: 2026
-  arxiv: "0000.00000"
-
-- title: "Title of a preprint"
-  authors: "With A. Coauthor and B. Coauthor"
+- title: "Elementary Constituents Conjecture"
+  authors: "With S. Raman and C. Vafa"
   venue: "Preprint"
-  year: 2026
-  arxiv: "0000.00001"
-
-- title: "Title of an earlier paper"
-  authors: "With C. Coauthor"
-  venue: "Phys. Rev. D 111 (2025) 081601"
   year: 2025
-  arxiv: "0000.00002"
+  arxiv: "2511.13813"
+
+- title: "Generalized Symmetry in Dynamical Gravity"
+  authors: "With C. Cheung, M. Derda, J.-H. Kim, I. Rothstein and N. Shah"
+  venue: "JHEP 10 (2024) 007"
+  year: 2024
+  arxiv: "2403.01837"

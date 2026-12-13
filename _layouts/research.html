@@ -3,10 +3,7 @@ layout: default
 ---
 {%- assign papers = site.data.papers -%}
 {%- assign paper_total = papers.size | default: 0 -%}
-{%- assign themes = content | split: "<h2" | size | minus: 1 -%}
 {%- capture meta -%}
-  {%- if themes > 0 %}{{ themes }} theme{% if themes != 1 %}s{% endif %}{% endif -%}
-  {%- if themes > 0 and paper_total > 0 %} · {% endif -%}
   {%- if paper_total > 0 %}{{ paper_total }} paper{% if paper_total != 1 %}s{% endif %}{% endif -%}
 {%- endcapture -%}
 {%- capture actions -%}
@@ -15,13 +12,16 @@ layout: default
 
 {% include heading.html title=page.title meta=meta actions=actions %}
 
-<div class="prose has-lede">
+<section class="interests" aria-labelledby="interests">
+  <h2 class="tab" id="interests">Research interests</h2>
+  <div class="prose has-lede">
 {{ content }}
-</div>
+  </div>
+</section>
 
 {%- if paper_total > 0 %}
 <section class="papers" aria-labelledby="papers">
-  <h2 class="tab" id="papers">Papers</h2>
+  <h2 class="tab" id="papers">Publications</h2>
   <ul class="journal">
   {%- assign years = papers | group_by: "year" | sort: "name" | reverse -%}
   {%- for year in years -%}

@@ -8,7 +8,7 @@ Everything happens on github.com, in the browser. There is nothing to install. C
 |---|---|
 | The title in the top bar; your name, affiliation, advisor, email and profile links; the "now" line | `_config.yml` |
 | About me (the home page) | `index.md` |
-| Research | `research.md` |
+| Research interests (the text on the Research page) | `research.md` |
 | The list of papers | `_data/papers.yml` |
 | A musing | the `_musings` folder, one file per musing |
 | The line at the top of Musings or Gallery | `musings.md`, `gallery.md` |
@@ -85,7 +85,7 @@ summary: "One sentence for the list. Optional."
   arxiv: "2604.01234"
 ```
 
-They are listed on the Research page newest year first, and linked to arXiv. No arXiv number? Use `url: "https://..."` instead.
+They are listed under *Publications* on the Research page, below your research interests, newest year first, and linked to arXiv. A paper not yet in a journal gets `venue: "Preprint"`; when it is published, replace that with the journal reference. No arXiv number? Use `url: "https://..."` instead.
 
 ## Gallery
 
