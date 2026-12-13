@@ -1,0 +1,90 @@
+---
+layout: default
+---
+{%- comment -%}
+  Every picture in assets/gallery appears here by itself: dated file names
+  newest first, then the rest in alphabetical order.
+{%- endcomment -%}
+{%- assign files = site.static_files | where: "gallery", true | sort: "name" -%}
+{%- assign count = 0 -%}
+{%- capture grid -%}
+  {%- for f in files reversed -%}
+    {%- assign ext = f.extname | downcase -%}
+    {%- assign c = f.name | slice: 0 -%}
+    {%- if "0123456789" contains c -%}
+      {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" or ext == ".avif" -%}
+        {%- include photo.html file=f -%}
+        {%- assign count = count | plus: 1 -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- for f in files -%}
+    {%- assign ext = f.extname | downcase -%}
+    {%- assign c = f.name | slice: 0 -%}
+    {%- unless "0123456789" contains c -%}
+      {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" or ext == ".avif" -%}
+        {%- include photo.html file=f -%}
+        {%- assign count = count | plus: 1 -%}
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture meta -%}{% if count > 0 %}{{ count }} picture{% if count != 1 %}s{% endif %}{% endif %}{%- endcapture -%}
+{%- capture actions -%}
+  <a class="button soft edit-only" href="https://github.com/{{ site.repository }}/upload/{{ site.branch }}/assets/gallery">＋ Add pictures</a>
+{%- endcapture -%}
+
+{% include heading.html title=page.title meta=meta actions=actions %}
+
+<div class="prose has-lede">
+{{ content }}
+</div>
+
+{%- if count > 0 %}
+<div class="photos">
+{{ grid }}
+</div>
+
+<dialog class="viewer" id="viewer" aria-label="Picture">
+  <figure>
+    <figcaption><span></span><time></time></figcaption>
+  </figure>
+  <button class="close" type="button" aria-label="Close">×</button>
+  <button class="step prev" type="button" aria-label="Previous picture">‹</button>
+  <button class="step next" type="button" aria-label="Next picture">›</button>
+</dialog>
+
+<script>
+  /* A small viewer: click a picture to see it large; arrow keys step through. */
+  (function () {
+    var links = [].slice.call(document.querySelectorAll(".photo a"));
+    var box = document.getElementById("viewer");
+    if (!links.length || !box || !box.showModal) return;
+    var img = new Image(), cap = box.querySelector("figcaption span"),
+        when = box.querySelector("figcaption time"), at = 0;
+    box.querySelector("figure").prepend(img);
+    if (links.length < 2) [].forEach.call(box.querySelectorAll(".step"), function (b) { b.hidden = true; });
+    function show(n) {
+      at = (n + links.length) % links.length;
+      var a = links[at];
+      img.src = a.href;
+      img.alt = a.getAttribute("data-caption") || "Photograph";
+      cap.textContent = a.getAttribute("data-caption") || "";
+      when.textContent = a.getAttribute("data-when") || "";
+    }
+    links.forEach(function (a, n) {
+      a.addEventListener("click", function (e) { e.preventDefault(); show(n); box.showModal(); });
+    });
+    box.querySelector(".close").addEventListener("click", function () { box.close(); });
+    box.querySelector(".prev").addEventListener("click", function () { show(at - 1); });
+    box.querySelector(".next").addEventListener("click", function () { show(at + 1); });
+    box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(at - 1);
+      if (e.key === "ArrowRight") show(at + 1);
+    });
+  })();
+</script>
+{%- else %}
+<p class="empty">Nothing here yet.</p>
+{%- endif %}

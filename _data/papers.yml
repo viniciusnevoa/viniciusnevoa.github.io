@@ -1,0 +1,18 @@
+# Your papers. They are listed on the Research page, newest year first.
+#
+# Each paper starts with a dash. Keep the two-space indent and the quotation marks.
+#   arxiv:  just the number, like "2604.01234" — it becomes the link.
+#           No arXiv number? Write url: "https://..." instead, or leave both out.
+#   venue:  the journal reference, or "Preprint", or leave the line out.
+
+- title: "Elementary Constituents Conjecture"
+  authors: "With S. Raman and C. Vafa"
+  venue: "Preprint"
+  year: 2025
+  arxiv: "2511.13813"
+
+- title: "Generalized Symmetry in Dynamical Gravity"
+  authors: "With C. Cheung, M. Derda, J.-H. Kim, I. Rothstein and N. Shah"
+  venue: "JHEP 10 (2024) 007"
+  year: 2024
+  arxiv: "2403.01837"

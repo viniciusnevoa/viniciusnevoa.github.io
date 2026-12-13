@@ -1,0 +1,15 @@
+Pictures uploaded to this folder appear on the Gallery page by themselves.
+
+The file name becomes the caption, and a date at the front sets the order:
+
+    2026-03-14 Orion over the river.jpg   ->  "Orion over the river", dated 2026-03-14
+    orion-over-the-river.jpg               ->  "Orion over the river"
+
+Dated pictures come first, newest first; the rest follow in alphabetical order.
+Camera names such as IMG_2041.jpg are shown without a caption.
+
+JPEG, PNG, WebP, GIF and AVIF all work. iPhone HEIC files do not show in most
+browsers: export them as JPEG first. About 2000 pixels across is plenty, and
+keeps the page light.
+
+This text file is only here so the folder exists. You can leave it.

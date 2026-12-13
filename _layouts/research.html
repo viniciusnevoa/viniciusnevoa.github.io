@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{%- assign papers = site.data.papers -%}
+{%- assign paper_total = papers.size | default: 0 -%}
+{%- capture meta -%}
+  {%- if paper_total > 0 %}{{ paper_total }} paper{% if paper_total != 1 %}s{% endif %}{% endif -%}
+{%- endcapture -%}
+{%- capture actions -%}
+  <a class="button edit-only" href="https://github.com/{{ site.repository }}/edit/{{ site.branch }}/_data/papers.yml">✎ Papers</a>
+{%- endcapture -%}
+
+{% include heading.html title=page.title meta=meta actions=actions %}
+
+<section class="interests" aria-labelledby="interests">
+  <h2 class="tab" id="interests">Research interests</h2>
+  <div class="prose has-lede">
+{{ content }}
+  </div>
+</section>
+
+{%- if paper_total > 0 %}
+<section class="papers" aria-labelledby="papers">
+  <h2 class="tab" id="papers">Publications</h2>
+  <ul class="journal">
+  {%- assign years = papers | group_by: "year" | sort: "name" | reverse -%}
+  {%- for year in years -%}
+    {%- for p in year.items -%}
+      {%- if p.arxiv -%}
+        {%- assign link = "https://arxiv.org/abs/" | append: p.arxiv -%}
+      {%- else -%}
+        {%- assign link = p.url -%}
+      {%- endif %}
+    <li>
+      <span class="when">{% if forloop.first %}{{ year.name | default: "Other" }}{% endif %}</span>
+      <div>
+        <h3 class="entry-title">{% if link %}<a href="{{ link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+        <p class="entry-sub">
+          {{- p.authors -}}
+          {%- if p.authors and p.venue %} · {% endif -%}
+          {%- if p.venue %}<em>{{ p.venue }}</em>{% endif -%}
+          {%- if p.arxiv %}<span class="ref">arXiv:{{ p.arxiv }}</span>{% endif -%}
+        </p>
+      </div>
+      <span class="arrow" aria-hidden="true">{% if link %}↗{% endif %}</span>
+    </li>
+    {%- endfor -%}
+  {%- endfor %}
+  </ul>
+  {%- if site.inspire != "" %}
+  <p class="more"><a href="{{ site.inspire }}">The complete list is on INSPIRE ↗</a></p>
+  {%- endif %}
+</section>
+{%- endif %}

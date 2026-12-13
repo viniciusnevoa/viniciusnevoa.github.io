@@ -1,190 +1,142 @@
-# How to put this site online, and how to change it afterwards
+# How to edit this site
 
-You do not need to install anything. No terminal, no software, no code. Everything below happens in
-a normal web browser on github.com.
+Everything happens on github.com, in the browser. There is nothing to install. Change a file, commit, and about a minute later the site at **https://viniciusnevoa.github.io** shows it.
 
-Set aside about twenty minutes for Part One. After that, changing the site takes a minute.
+## Where everything lives
 
----
-
-## Part One — getting it online
-
-### 1. Sign in
-
-You already have an account, so this step is done. Your site will live at
-**https://viniciusnevoa.github.io** — that address is fixed by your username.
-
-### 2. Create the place your site will live
-
-Once you are signed in, click the **+** in the top right and choose **New repository**.
-
-- **Repository name:** type `viniciusnevoa.github.io`, exactly like that, all lowercase. This exact
-  name is what tells GitHub to publish it as a website rather than as ordinary files, so it has to
-  match your username precisely.
-- Leave it set to **Public**.
-- Do not tick any of the boxes about adding a README or a licence.
-- Click **Create repository**.
-
-If a repository by that name already exists on your account, use it rather than making a second one —
-GitHub only publishes one site per account from that name.
-
-### 3. Upload the files
-
-On the page that appears, find the link that says **uploading an existing file**.
-
-Now open the folder of files that came with these instructions. Select everything inside it — all the
-files and all the folders, including the ones whose names begin with an underscore — and drag them
-onto the GitHub page.
-
-A few notes on this step:
-
-- Drag the *contents* of the folder, not the folder itself.
-- Do not zip anything. GitHub wants the loose files.
-- The folders beginning with an underscore (`_layouts`, `_posts`) are not optional and must keep
-  their names. GitHub treats those names as instructions.
-
-When the upload finishes, scroll down and click the green **Commit changes** button.
-
-### 4. Wait a minute, then look at it
-
-Go to **https://viniciusnevoa.github.io**
-
-The first build takes a couple of minutes, so if you get a "404" at first, wait ninety seconds and
-refresh. If it is still not there after five minutes, see the troubleshooting notes at the bottom.
-
-Your site is now live on the public internet.
-
----
-
-## Part Two — making it yours
-
-### Editing anything at all: the one procedure
-
-This is the only mechanical skill the whole system requires, so it is worth doing once slowly.
-
-1. On your repository page, click the name of the file you want to change.
-2. Click the **pencil icon** at the top right of the file.
-3. Type your changes.
-4. Click **Commit changes**, then **Commit changes** again in the box that appears.
-5. Wait about a minute and refresh your site. Your edit is live.
-
-That is it. That is the entire workflow, forever.
-
-### Start with `_config.yml`
-
-Open that file first. The top section holds your name, your role, your department, your email
-address, and links to your INSPIRE and arXiv profiles. Change those and they update everywhere on
-the site at once.
-
-Two rules for this file, and they matter:
-
-- **Keep the quotation marks.** `name: "Ada Lovelace"` is correct; `name: Ada Lovelace` will usually
-  work but breaks the moment your text contains a colon.
-- **Keep the colon and the space after it.** The pattern is always `label: "your text"`.
-
-To hide something — say you have no ORCID page — set it to empty quotation marks: `orcid: ""`. The
-link will vanish from the sidebar rather than pointing nowhere.
-
-### Then the pages
-
-Five files, one per section of the site:
-
-| File | Becomes |
+| To change | Open |
 |---|---|
-| `index.md` | the front page |
-| `research.md` | Research |
-| `publications.md` | Publications |
-| `teaching.md` | Teaching |
-| `writing.md` | the list of posts — this one builds itself, leave it alone |
+| The title in the top bar; your name, affiliation, advisor, email and profile links; the "now" line | `_config.yml` |
+| About me (the home page) | `index.md` |
+| Research interests (the text on the Research page) | `research.md` |
+| The list of papers | `_data/papers.yml` |
+| A musing | the `_musings` folder, one file per musing |
+| The line at the top of Musings or Gallery | `musings.md`, `gallery.md` |
+| Gallery pictures | upload into `assets/gallery` |
+| Your CV and other PDFs | upload into `assets/files` |
+| Colours and fonts | the top of `assets/css/style.css` |
 
-Each has some example content in it written in the register of a physics department page. Replace the
-words; leave the few lines at the very top, between the two rows of dashes, exactly as they are. Those
-lines tell the site what the page is.
+Everything else (`_layouts`, `_includes`, `assets/js`, `404.html`, `feed.xml`) is machinery. You can leave it alone.
 
-The text is Markdown: blank line for a new paragraph, `##` at the start of a line for a section
-heading, `**bold**`, `*italic*`, and `[visible text](https://address)` for a link.
+## The quickest way: edit mode
+
+Open **https://viniciusnevoa.github.io/?edit** once. A bar appears at the top, and every page gets buttons that open the right file on GitHub: *Edit page*, *✧ New musing*, *＋ Add pictures*, *Papers*, *Name & links*. Your browser remembers this; visitors never see the buttons. Add `?edit=off` to any address to hide them again.
+
+## Editing a file
+
+1. Open the file on GitHub and click the **pencil** icon.
+2. Make your changes.
+3. Click **Commit changes**, then **Commit changes** again.
+4. Refresh the site after a minute.
+
+To change several files at once, press the **.** key on the repository page. That opens a full editor in the browser, with a Markdown preview.
+
+Every file has a **History**. Anything can be undone.
+
+## Writing
+
+The pages are Markdown:
+
+- a blank line starts a new paragraph
+- `## A heading`
+- `**bold**`, `*italic*`
+- `[the words](https://the-address)` for a link
+
+The first paragraph of every page is set large automatically. At the top of each file, between the two lines of dashes, leave everything as it is except `title`.
 
 ### Mathematics
 
-Single dollar signs for inline, double dollar signs on their own lines for a displayed equation. All
-your LaTeX macros work inside them — `\frac`, `\int`, `amsmath` environments, the lot. What does not
-apply is the document scaffolding: no preamble, no packages, no `\begin{document}`.
+Write LaTeX between **double** dollar signs. Inside a sentence it sits inline: `$$\alpha'$$`. On lines of its own, with a blank line before and after, it is displayed:
 
-The front page opens with a displayed equation, which is the one deliberate piece of showmanship in
-the design. Put something of yours there.
+```
+$$
+S = \frac{1}{2} \int d^4x \, \partial_\mu \phi \, \partial^\mu \phi
+$$
+```
 
-### Your CV
+Double dollar signs are safest, because Markdown leaves everything between them alone. The maths renderer loads only on pages that contain maths, so every other page stays light.
 
-Upload the PDF into the `assets/files` folder — open that folder on GitHub, then **Add file →
-Upload files**. Name it `cv.pdf`, or if you would rather not rename it, change the `cv_file` line in
-`_config.yml` to match the name it already has. The sidebar link then works.
+## Musings
 
-### Writing a post
+Easiest: in edit mode, press **✧ New musing** on the Musings page. GitHub opens a new file already named with today's date and filled in. Change the words after the date, since they become the web address. Then write and commit.
 
-Open the `_posts` folder. There is one example file in there that explains the naming rule, which is
-strict: `2026-11-14-some-short-title.md`. Copy it, rename it, rewrite it. It appears on the Writing
-page by itself.
+By hand, a musing is a file in `_musings` named like `2026-12-12-a-short-name.md`, starting with:
 
+```
+---
+title: "The title"
+summary: "One sentence for the list. Optional."
+---
+```
+
+- A musing under about a hundred words is shown **whole** on the Musings page. A longer one is listed by its title and summary, and opens on a page of its own.
+- To hide one without deleting it, add a line `published: false` under the title.
+- Readers can follow along at `/feed.xml` (RSS).
+
+## Papers
+
+`_data/papers.yml` has one block per paper. Copy a block, keep the two-space indent and the quotation marks:
+
+```
+- title: "Title of the paper"
+  authors: "With A. Coauthor"
+  venue: "JHEP 04 (2026) 112"
+  year: 2026
+  arxiv: "2604.01234"
+```
+
+They are listed under *Publications* on the Research page, below your research interests, newest year first, and linked to arXiv. A paper not yet in a journal gets `venue: "Preprint"`; when it is published, replace that with the journal reference. No arXiv number? Use `url: "https://..."` instead.
+
+## Gallery
+
+Upload pictures into `assets/gallery` (**Add file → Upload files**) and they appear by themselves. **The file name is the caption**, and a date at the front sets the order:
+
+- `2026-03-14 Orion over the river.jpg` shows as "Orion over the river", dated 2026-03-14
+- `orion-over-the-river.jpg` shows as "Orion over the river"
+- camera names like `IMG_2041.jpg` show with no caption
+
+Dated pictures come first, newest first. To change a caption, rename the file. The easiest place to do that is the **.** editor: right-click the file, then *Rename*.
+
+To keep the page light, upload pictures about 2000 pixels across, as JPEG (iPhone HEIC files don't show in most browsers). Photos straight from a phone usually record where they were taken. If that matters, switch it off when exporting. On an iPhone: *Share → Options → Location* off.
+
+## The sidebar on the About page
+
+Your name, tagline, institution and advisor, the Email and CV buttons, and your profile links all come from `_config.yml`. Below them come the `now:` line, if you set one, and your latest musing, which finds itself. The words at the left of the top bar, on every page, are `title:` in the same file.
+
+## The mist in the corner
+
+The swirling mist at the top right of every page is a small fluid simulation in `assets/js/mist.js`. Moving the cursor through it stirs it. It stops while it's scrolled out of sight, and stays still for visitors whose device asks for less motion. To turn it off, set `mist: false` in `_config.yml`.
+
+## Your CV
+
+Upload it into `assets/files` as `cv.pdf` and a **CV** button appears under your name in the sidebar. If you'd rather keep another file name, change `cv_file` in `_config.yml` to match.
+
+## Adding a section
+
+Make a new file at the top level, for example `teaching.md`:
+
+```
+---
+title: Teaching
+nav_order: 5
 ---
 
-## Optional: your own domain name
+Your text here.
+```
 
-Worth the twelve dollars a year. It means that when you change institutions, or if GitHub someday
-falls out of favour, your address survives.
+It joins the top bar by itself. `nav_order` sets its place. Deleting that line takes a page out of the top bar without deleting it.
 
-1. Buy the domain from Cloudflare or Namecheap. `firstnamelastname.com` is the obvious choice; `.net`
-   or a national domain is fine too.
-2. On GitHub, go to your repository's **Settings**, then **Pages** in the left-hand menu, and enter
-   the domain under **Custom domain**.
-3. GitHub then shows you exactly which records to add at the company you bought the domain from.
-   Follow those instructions literally — they are specific and they change occasionally, which is why
-   they are better read from GitHub than from me.
-4. Once it works, tick **Enforce HTTPS** on that same page.
+## Going public
 
-Give the change up to a day to take effect across the internet.
-
----
+While `_config.yml` says `draft: true`, search engines are asked to ignore the site. Change it to `false` when you want to be found.
 
 ## If something goes wrong
 
-**The site shows a 404 after five minutes.** Check the repository name is exactly
-`viniciusnevoa.github.io`, all lowercase, with no extra characters. Then go to **Settings → Pages**
-and confirm the source is set to deploy from the `main` branch, folder `/ (root)`.
+- **GitHub emails you that the build failed.** It is almost always `_config.yml` or `_data/papers.yml`: a missing quotation mark, a missing space after a colon, or an indent that slipped. Open the file's History, see what changed last, and fix or restore it.
+- **Maths shows up as raw text.** Look for a stray or unmatched dollar sign earlier on that page.
+- **A page lost its layout.** Check that the lines between the dashes at the top of the file are intact.
+- **A picture doesn't appear.** Check that it is in `assets/gallery` and is a JPEG, PNG, WebP, GIF or AVIF.
 
-**The site appears but looks like unstyled text.** The stylesheet did not upload. Check that a folder
-called `assets` exists in your repository, containing `css`, containing `style.css`.
+## Your own domain (optional)
 
-**You get an email from GitHub saying the build failed.** Almost always `_config.yml`. A missing
-quotation mark, or a missing space after a colon. Open it, look at what you changed last, restore the
-pattern `label: "text"`.
-
-**A page is blank or the layout is gone.** Check the very top of that file still has the three lines
-between rows of dashes, and that `layout: default` is one of them.
-
-**Equations show as raw dollar signs.** Usually a mismatched delimiter somewhere earlier on the same
-page — one stray `$` will swallow everything after it. Also check for a missing closing brace.
-
-**An inline formula came out in italics with letters missing.** Markdown read your underscores as
-italic markers. Write that one formula with `\(` and `\)` instead of dollar signs.
-
-**You want to undo something.** Click the file, then **History**, and you can see and restore every
-previous version. Nothing you do here is unrecoverable, which is a good reason to experiment.
-
----
-
-## Keeping it out of search results while you write
-
-The first line of `_config.yml` is:
-
-    draft: true
-
-While that says `true`, every page tells search engines to ignore the site. It is still technically
-public — anyone who knows the address can open it — but nothing links to it and Google will not list
-it. That lets you edit with real rendered pages in front of you instead of guessing.
-
-When you are ready to be found, change it to `false` and commit. Nothing else about the site changes.
-
-If you would rather nothing be reachable at all while you work, make the repository **Private** when
-you create it instead. GitHub then will not build the site on a free account, so there is nothing to
-see until you switch it to Public in **Settings → General → Change visibility**. The tradeoff is that
-you cannot preview anything until that moment.
+Buy one (for example from Cloudflare or Namecheap). In this repository, go to **Settings → Pages → Custom domain**, then follow the instructions GitHub shows there. Afterwards, tick **Enforce HTTPS**.

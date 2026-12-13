@@ -1,39 +1,76 @@
-# ---------------------------------------------------------------------------
-# YOUR DETAILS — edit these, then everything on the site updates.
-# Keep the quotation marks. Leave a value as "" to hide it.
-# ---------------------------------------------------------------------------
+# ============================================================================
+#  YOUR DETAILS — change these and every page updates.
+#  Keep the quotation marks. Set anything to "" to hide it.
+# ============================================================================
 
-# While you are still writing, leave this as true and search engines will stay away.
-# Change it to false when the site is ready to be found.
-draft: true
+# The words at the left of the top bar, on every page.
+title: "Your site title"
 
+# Your name and affiliation, shown in the sidebar of the About page.
 name: "Vinicius Nevoa"
-role: "Theoretical physicist"
-institution: "Your department, your university"
+tagline: "PhD Candidate in Physics"
+institution: "Harvard University"
+advisor: "Prof. Cumrun Vafa"   # shown as "Advised by Prof. Cumrun Vafa"
 email: "you@example.edu"
 
-# Profile links shown in the sidebar. Delete a line to hide that link.
-inspire: "https://inspirehep.net/authors/000000"
+# One line about what you are up to, like "Visiting CERN until March". It
+# appears in the sidebar of the About page. Leave it as "" to hide it.
+now: ""
+
+# The CV button appears once a PDF with this name is in the assets/files folder.
+cv_file: "cv.pdf"
+
+# Profile links, shown in the sidebar of the About page and at the foot of
+# every page.
+inspire: "https://inspirehep.net/authors/3072814"
 arxiv: "https://arxiv.org/a/yourname_1"
 scholar: ""
 orcid: ""
+github: ""
 
-# The name of your CV file inside assets/files/ — or "" to hide the CV link.
-cv_file: "cv.pdf"
+# The swirling mist in the top corner of every page. Change to false to
+# turn it off.
+mist: true
 
-# ---------------------------------------------------------------------------
-# TECHNICAL SETTINGS — you can ignore everything below this line.
-# ---------------------------------------------------------------------------
+# While this says true, search engines are asked to stay away.
+# Change it to false when you are ready to be found.
+draft: true
 
-title: "Vinicius Nevoa"
-description: "Vinicius Nevoa, theoretical physicist working on string theory."
+# ============================================================================
+#  TECHNICAL SETTINGS — nothing below here needs changing.
+# ============================================================================
+
 url: "https://viniciusnevoa.github.io"
 baseurl: ""
+repository: "viniciusnevoa/viniciusnevoa.github.io"
+branch: "main"
 
-permalink: /writing/:title/
+# No GitHub Pages theme: the design is all in _layouts and assets/css.
+theme: null
 
-kramdown:
-  math_engine: null
+permalink: pretty
+future: true
+
+collections:
+  musings:
+    output: true
+    permalink: /musings/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: musings
+    values:
+      layout: musing
+  - scope:
+      path: "assets/gallery"
+    values:
+      gallery: true
 
 exclude:
   - README.md

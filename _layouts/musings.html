@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{%- assign musings = site.musings | reverse -%}
+{%- assign oldest = site.musings | first -%}
+{%- capture meta -%}
+  {{ musings.size }} musing{% if musings.size != 1 %}s{% endif %}
+  {%- if oldest %} · since {{ oldest.date | date: "%Y" }}{% endif %} · <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+{%- endcapture -%}
+{%- capture actions -%}
+  <a class="button soft edit-only" id="new-musing" href="https://github.com/{{ site.repository }}/new/{{ site.branch }}/_musings">✧ New musing</a>
+{%- endcapture -%}
+
+{% include heading.html title=page.title meta=meta actions=actions %}
+
+<div class="prose has-lede">
+{{ content }}
+</div>
+
+{%- if musings.size > 0 %}
+<ol class="journal musings">
+{%- for m in musings -%}
+  {%- assign words = m.content | strip_html | number_of_words -%}
+  {%- if words <= 100 -%}{%- assign short = true -%}{%- else -%}{%- assign short = false -%}{%- endif %}
+  <li{% if short %} class="short"{% endif %}>
+    <time class="when" datetime="{{ m.date | date_to_xmlschema }}">{{ m.date | date: "%b %-d, %Y" }}</time>
+    <div>
+      <h2 class="entry-title"><a href="{{ m.url | relative_url }}">{{ m.title }}</a></h2>
+      {%- if short %}
+      <div class="thought">{{ m.content }}</div>
+      {%- elsif m.summary %}
+      <p class="entry-sub">{{ m.summary }}</p>
+      {%- endif %}
+    </div>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </li>
+{%- endfor %}
+</ol>
+{%- else %}
+<p class="empty">Nothing here yet.</p>
+{%- endif %}
+
+<script>
+  /* In edit mode, "New musing" opens a new file on GitHub, already named
+     with today's date and filled in with a template. */
+  (function () {
+    var link = document.getElementById("new-musing");
+    if (!link) return;
+    var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var day = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    var template = '---\ntitle: "A title"\nsummary: "One sentence that appears in the list. Optional."\n---\n\nWrite here.\n';
+    link.href += "?filename=" + day + "-a-short-name.md&value=" + encodeURIComponent(template);
+  })();
+</script>

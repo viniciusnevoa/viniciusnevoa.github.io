@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /feed.xml
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.name | xml_escape }} · Musings</title>
+  <link href="{{ '/musings/' | absolute_url }}"/>
+  <link rel="self" href="{{ '/feed.xml' | absolute_url }}"/>
+  <id>{{ '/musings/' | absolute_url }}</id>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author><name>{{ site.name | xml_escape }}</name></author>
+  {%- assign musings = site.musings | reverse -%}
+  {%- for m in musings limit: 20 %}
+  <entry>
+    <title>{{ m.title | xml_escape }}</title>
+    <link href="{{ m.url | absolute_url }}"/>
+    <id>{{ m.url | absolute_url }}</id>
+    <updated>{{ m.date | date_to_xmlschema }}</updated>
+    {%- if m.summary %}
+    <summary>{{ m.summary | xml_escape }}</summary>
+    {%- endif %}
+    <content type="html">{{ m.content | xml_escape }}</content>
+  </entry>
+  {%- endfor %}
+</feed>
