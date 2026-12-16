@@ -12,11 +12,10 @@ layout: default
 {%- assign now_line = site.now | default: "" | strip -%}
 {%- assign latest = site.musings | last -%}
 {%- capture profiles -%}
-  {%- if site.inspire != "" %}<a class="chip" href="{{ site.inspire }}">INSPIRE ↗</a>{% endif -%}
-  {%- if site.arxiv != "" %}<a class="chip" href="{{ site.arxiv }}">arXiv ↗</a>{% endif -%}
-  {%- if site.scholar != "" %}<a class="chip" href="{{ site.scholar }}">Google Scholar ↗</a>{% endif -%}
-  {%- if site.orcid != "" %}<a class="chip" href="{{ site.orcid }}">ORCID ↗</a>{% endif -%}
-  {%- if site.github != "" %}<a class="chip" href="{{ site.github }}">GitHub ↗</a>{% endif -%}
+  {%- if site.inspire != "" %}<a class="chip" href="{{ site.inspire }}">INSPIRE {% include arrow.html %}</a>{% endif -%}
+  {%- if site.arxiv != "" %}<a class="chip" href="{{ site.arxiv | escape }}">arXiv {% include arrow.html %}</a>{% endif -%}
+  {%- if site.scholar != "" %}<a class="chip" href="{{ site.scholar }}">Google Scholar {% include arrow.html %}</a>{% endif -%}
+  {%- if site.orcid != "" %}<a class="chip" href="{{ site.orcid }}">ORCID {% include arrow.html %}</a>{% endif -%}
 {%- endcapture -%}
 
 <div class="home">
@@ -32,7 +31,7 @@ layout: default
     </p>
     {%- endif %}
     <p class="actions">
-      {%- if site.email != "" %}<a class="button soft" href="mailto:{{ site.email }}">✉︎ Email</a>{% endif -%}
+      {%- if site.github != "" %}<a class="button soft" href="{{ site.github }}">GitHub @{{ site.github | split: "/" | last }} {% include arrow.html %}</a>{% endif -%}
       {%- if cv %}<a class="button primary" href="{{ cv.path | relative_url }}">↓ CV</a>{% endif -%}
       <a class="button edit-only" href="https://github.com/{{ site.repository }}/edit/{{ site.branch }}/{{ page.path }}">✎ Edit page</a>
       <a class="button edit-only" href="https://github.com/{{ site.repository }}/edit/{{ site.branch }}/_config.yml">✎ Name &amp; links</a>

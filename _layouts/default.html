@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- assign site_title = site.title | default: "" | strip -%}
   {%- if page.url == "/" -%}
-    {%- capture doc_title -%}{{ site.name }}{% if site_title != "" %} · {{ site_title }}{% endif %}{%- endcapture -%}
+    {%- capture doc_title -%}{{ site.name }}{% if site_title != "" and site_title != site.name %} · {{ site_title }}{% endif %}{%- endcapture -%}
   {%- else -%}
     {%- capture doc_title -%}{{ page.title }} · {{ site.name }}{%- endcapture -%}
   {%- endif -%}
@@ -29,7 +29,9 @@
   {%- if site.mist %}
   <script src="{{ '/assets/js/mist.js' | relative_url }}" defer></script>
   {%- endif %}
+  {%- if site.musings.size > 0 %}
   <link rel="alternate" type="application/atom+xml" title="{{ site.name | escape }} · Musings" href="{{ '/feed.xml' | relative_url }}">
+  {%- endif %}
   <script>
     /* Edit mode, for you only: open any page with ?edit at the end of the
        address and buttons that open the right file on GitHub appear.
@@ -72,15 +74,30 @@
       <span>{% if site_title != "" %}{{ site_title }}{% else %}{{ site.name }}{% endif %}</span>
     </a>
     <nav class="nav" aria-label="Sections">
+      {%- assign has_photos = false -%}
+      {%- assign gallery = site.static_files | where: "gallery", true -%}
+      {%- for file in gallery -%}
+        {%- assign ext = file.extname | downcase -%}
+        {%- if site.gallery_extensions contains ext -%}
+          {%- assign has_photos = true -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
       {%- assign sections = site.pages | where_exp: "p", "p.nav_order" | sort: "nav_order" -%}
       {%- for s in sections -%}
+        {%- assign empty_section = false -%}
+        {%- if s.layout == "musings" and site.musings.size == 0 -%}
+          {%- assign empty_section = true -%}
+        {%- elsif s.layout == "gallery" and has_photos == false -%}
+          {%- assign empty_section = true -%}
+        {%- endif -%}
         {%- assign here = false -%}
         {%- if page.url == s.url -%}
           {%- assign here = true -%}
         {%- elsif s.url != "/" and page.url contains s.url -%}
           {%- assign here = true -%}
         {%- endif %}
-      <a href="{{ s.url | relative_url }}"{% if here %} aria-current="page"{% endif %}>{{ s.nav_title | default: s.title }}</a>
+      <a href="{{ s.url | relative_url }}"{% if empty_section %} class="edit-only"{% endif %}{% if here %} aria-current="page"{% endif %}>{{ s.nav_title | default: s.title }}</a>
       {%- endfor %}
     </nav>
   </div>
@@ -96,11 +113,11 @@
     <p class="foot-links">
       {%- if site.email != "" %}<a href="mailto:{{ site.email }}">Email</a>{% endif -%}
       {%- if site.inspire != "" %}<a href="{{ site.inspire }}">INSPIRE</a>{% endif -%}
-      {%- if site.arxiv != "" %}<a href="{{ site.arxiv }}">arXiv</a>{% endif -%}
+      {%- if site.arxiv != "" %}<a href="{{ site.arxiv | escape }}">arXiv</a>{% endif -%}
       {%- if site.scholar != "" %}<a href="{{ site.scholar }}">Scholar</a>{% endif -%}
       {%- if site.orcid != "" %}<a href="{{ site.orcid }}">ORCID</a>{% endif -%}
       {%- if site.github != "" %}<a href="{{ site.github }}">GitHub</a>{% endif -%}
-      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      {%- if site.musings.size > 0 %}<a href="{{ '/feed.xml' | relative_url }}">Musings feed</a>{% endif -%}
     </p>
   </div>
 </footer>

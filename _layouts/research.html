@@ -4,7 +4,7 @@ layout: default
 {%- assign papers = site.data.papers -%}
 {%- assign paper_total = papers.size | default: 0 -%}
 {%- capture meta -%}
-  {%- if paper_total > 0 %}{{ paper_total }} paper{% if paper_total != 1 %}s{% endif %}{% endif -%}
+  {%- if paper_total > 0 %}<a href="#papers">{{ paper_total }} paper{% if paper_total != 1 %}s{% endif %} ↓</a>{% endif -%}
 {%- endcapture -%}
 {%- capture actions -%}
   <a class="button edit-only" href="https://github.com/{{ site.repository }}/edit/{{ site.branch }}/_data/papers.yml">✎ Papers</a>
@@ -42,13 +42,13 @@ layout: default
           {%- if p.arxiv %}<span class="ref">arXiv:{{ p.arxiv }}</span>{% endif -%}
         </p>
       </div>
-      <span class="arrow" aria-hidden="true">{% if link %}↗{% endif %}</span>
+      <span class="arrow" aria-hidden="true">{% if link %}{% include arrow.html %}{% endif %}</span>
     </li>
     {%- endfor -%}
   {%- endfor %}
   </ul>
   {%- if site.inspire != "" %}
-  <p class="more"><a href="{{ site.inspire }}">The complete list is on INSPIRE ↗</a></p>
+  <p class="more"><a href="{{ site.inspire }}">The complete list is on INSPIRE {% include arrow.html %}</a></p>
   {%- endif %}
 </section>
 {%- endif %}

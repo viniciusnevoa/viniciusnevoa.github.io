@@ -12,7 +12,7 @@ layout: default
     {%- assign ext = f.extname | downcase -%}
     {%- assign c = f.name | slice: 0 -%}
     {%- if "0123456789" contains c -%}
-      {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" or ext == ".avif" -%}
+      {%- if site.gallery_extensions contains ext -%}
         {%- include photo.html file=f -%}
         {%- assign count = count | plus: 1 -%}
       {%- endif -%}
@@ -22,7 +22,7 @@ layout: default
     {%- assign ext = f.extname | downcase -%}
     {%- assign c = f.name | slice: 0 -%}
     {%- unless "0123456789" contains c -%}
-      {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" or ext == ".avif" -%}
+      {%- if site.gallery_extensions contains ext -%}
         {%- include photo.html file=f -%}
         {%- assign count = count | plus: 1 -%}
       {%- endif -%}

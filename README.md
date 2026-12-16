@@ -71,7 +71,7 @@ summary: "One sentence for the list. Optional."
 
 - A musing under about a hundred words is shown **whole** on the Musings page. A longer one is listed by its title and summary, and opens on a page of its own.
 - To hide one without deleting it, add a line `published: false` under the title.
-- Readers can follow along at `/feed.xml` (RSS).
+- The first published musing brings Musings into the navigation and adds a subscription link to the footer. The Atom feed at `/feed.xml` works with RSS readers. In edit mode, Musings is always visible.
 
 ## Papers
 
@@ -89,7 +89,7 @@ They are listed under *Publications* on the Research page, below your research i
 
 ## Gallery
 
-Upload pictures into `assets/gallery` (**Add file → Upload files**) and they appear by themselves. **The file name is the caption**, and a date at the front sets the order:
+Upload pictures into `assets/gallery` (**Add file → Upload files**) and they appear by themselves. The Gallery link appears in the navigation after the first photo and is always visible in edit mode. **The file name is the caption**, and a date at the front sets the order:
 
 - `2026-03-14 Orion over the river.jpg` shows as "Orion over the river", dated 2026-03-14
 - `orion-over-the-river.jpg` shows as "Orion over the river"
@@ -101,7 +101,7 @@ To keep the page light, upload pictures about 2000 pixels across, as JPEG (iPhon
 
 ## The sidebar on the About page
 
-Your name, tagline, institution and advisor, the Email and CV buttons, and your profile links all come from `_config.yml`. Below them come the `now:` line, if you set one, and your latest musing, which finds itself. The words at the left of the top bar, on every page, are `title:` in the same file.
+Your name, tagline, institution and advisor, the GitHub and CV buttons, and your profile links all come from `_config.yml`. The email link appears in the footer. Below the profile links come the `now:` line, if you set one, and your latest musing, which finds itself. The words at the left of the top bar, on every page, are `title:` in the same file.
 
 ## The mist in the corner
 

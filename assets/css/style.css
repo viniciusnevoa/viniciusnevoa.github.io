@@ -441,7 +441,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 
 .interests > .tab { margin-top: 6px; }
 .more { margin: 18px 0 0; font: 11px/1.6 var(--mono); letter-spacing: 0.045em; }
-.more a { color: var(--accent); }
+.more a { color: var(--soft); text-underline-offset: 0.25em; }
 
 .empty { color: var(--muted); font-size: 15px; }
 
@@ -591,7 +591,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
   html { scroll-padding-top: 0; }
   .top { position: static; }  /* on phones the bar scrolls away with the page */
   .brand { padding: 12px 0 4px; font-size: 21px; }
-  .nav { width: 100%; justify-content: space-between; column-gap: 12px; }
+  .nav { width: 100%; column-gap: clamp(14px, 5vw, 30px); }
   .nav a { padding: 12px 0 10px; }
   .heading { padding: 30px 0 22px; }
   .home { padding-top: 28px; }

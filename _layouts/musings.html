@@ -4,8 +4,9 @@ layout: default
 {%- assign musings = site.musings | reverse -%}
 {%- assign oldest = site.musings | first -%}
 {%- capture meta -%}
-  {{ musings.size }} musing{% if musings.size != 1 %}s{% endif %}
-  {%- if oldest %} · since {{ oldest.date | date: "%Y" }}{% endif %} · <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  {%- if oldest -%}
+    {{ musings.size }} musing{% if musings.size != 1 %}s{% endif %} · since {{ oldest.date | date: "%Y" }} · <a href="{{ '/feed.xml' | relative_url }}">Atom feed</a>
+  {%- endif -%}
 {%- endcapture -%}
 {%- capture actions -%}
   <a class="button soft edit-only" id="new-musing" href="https://github.com/{{ site.repository }}/new/{{ site.branch }}/_musings">✧ New musing</a>
@@ -32,12 +33,10 @@ layout: default
       <p class="entry-sub">{{ m.summary }}</p>
       {%- endif %}
     </div>
-    <span class="arrow" aria-hidden="true">↗</span>
+    <span class="arrow" aria-hidden="true">{% include arrow.html %}</span>
   </li>
 {%- endfor %}
 </ol>
-{%- else %}
-<p class="empty">Nothing here yet.</p>
 {%- endif %}
 
 <script>
