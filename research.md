@@ -5,22 +5,22 @@ layout: research
 description: String theory and quantum gravity, with interests in geometry, algebraic topology, number theory, symmetries, holography and the Swampland programme.
 ---
 
-What kind of geometry do we need to describe quantum spacetime? I approach this question by studying the objects that probe it, from point particles to strings and branes.
+My research is in string theory and quantum gravity, with an emphasis on the geometry and topology of string backgrounds, branes and dualities.
 
 ### Geometry and topology in string theory
 
-A string can wrap around a circle, and higher-dimensional objects called branes can wrap around more complicated spaces. I use algebraic topology to study which configurations are possible and what charges they carry.
+I use algebraic topology and homotopy theory to study global structures in string theory, including tangential structures and the topological data of branes and their charges. My interests include understanding the interplay between elliptic cohomology, chromatic homotopy theory and string theory backgrounds.
 
-String dualities can relate spaces with different topologies. I’m interested in new ways of describing geometry that make it clear what these spaces have in common.
+I am also interested in geometric formulations of string dualities that relate backgrounds with different topologies.
 
 ### Symmetries and holography
 
-I study generalised symmetries, which can act on lines and surfaces, and how they work when spacetime itself is dynamical. Holography offers another way to ask about symmetry. What does a symmetry of a quantum theory on the boundary tell us about gravity in the bulk?
+I study the interplay of symmetries and gravity, including applications of categorical symmetries to string theory. In holography, I am interested in the relation between symmetries of boundary theories and bulk gravity.
 
 ### The Swampland programme
 
-A theory can look perfectly consistent at low energies and still be incompatible with quantum gravity. I’m interested in how to tell when this happens. For instance, if topology requires certain objects to exist, does quantum gravity also constrain their mass or tension?
+I am interested in constraints on low-energy effective theories arising from consistency with quantum gravity, including the structure of their spectra and moduli spaces and the relations between Swampland conjectures.
 
 ### Number theory and high-energy physics
 
-Modular forms, familiar from number theory, also turn up when we count states in string theory. I’m curious about what their arithmetic can tell us about the physics, and what string dualities can teach us in return.
+I am interested in the arithmetic of modular forms in string-theoretic state counting and in how string dualities illuminate those arithmetic structures.
