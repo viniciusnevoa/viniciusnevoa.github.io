@@ -19,8 +19,8 @@ I study the interplay of symmetries and gravity, including applications of categ
 
 ### The Swampland programme
 
-I am interested in constraints on low-energy effective theories arising from consistency with quantum gravity, including the structure of their spectra and moduli spaces and the relations between Swampland conjectures.
+I am interested in constraints on low-energy effective theories arising from consistency with quantum gravity, including the structure of their spectra and moduli spaces and the relations between Swampland conjectures and mathematics.
 
-### Number theory and high-energy physics
+### Number theory and fundamental physics
 
-I am interested in the arithmetic of modular forms in string-theoretic state counting and in how string dualities illuminate those arithmetic structures.
+On a more adventurous note, I am interested in the interplay between number theoretic phenomena and the structure of string theory and quantum gravity. In particular, I believe that prime numbers have a prominent role to play in the geometry of a quantum mechanical spacetime.
