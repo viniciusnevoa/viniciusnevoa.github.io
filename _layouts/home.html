@@ -20,6 +20,7 @@ layout: default
 
 <div class="home">
   <aside class="profile" aria-label="Who I am">
+    <img src="{{ '/assets/new_photo.jpeg' | relative_url }}" alt="{{ site.name | escape }}" style="display: block; width: 100%; max-width: 180px; height: auto; border-radius: 8px; margin-bottom: 1rem;">
     <h1 class="profile-name">{{ site.name }}</h1>
     {%- if site.tagline != "" %}
     <p class="profile-role">{{ site.tagline }}</p>
