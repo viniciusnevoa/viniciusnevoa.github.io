@@ -97,7 +97,7 @@
         {%- elsif s.url != "/" and page.url contains s.url -%}
           {%- assign here = true -%}
         {%- endif %}
-      <a href="{{ s.url | relative_url }}"{% if empty_section %} class="edit-only"{% endif %}{% if here %} aria-current="page"{% endif %}>{{ s.nav_title | default: s.title }}</a>
+      <a href="{{ s.url | relative_url }}"{% if here %} aria-current="page"{% endif %}>{{ s.nav_title | default: s.title }}</a>
       {%- endfor %}
     </nav>
   </div>
