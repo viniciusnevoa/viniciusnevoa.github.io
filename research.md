@@ -24,4 +24,4 @@ I am interested in constraints on low-energy effective theories arising from con
 
 ### Number theory and fundamental physics
 
-On a more adventurous note, I am interested in the interplay between number theoretic phenomena and the structure of string theory and quantum gravity. In particular, I believe that the adelic viewpoint on geometry should have a consequential role in the geometry of a quantum mechanical spacetime. In one way or another, physics is modeled using functions, and I do not think that reality in its beginingless wisdom picks _where_ these functions are valued.
+On a more adventurous note, I am interested in the interplay between number theoretic phenomena and the structure of string theory and quantum gravity. "Modern" algebraic geometry has had a huge influence on how I think about mathematics as a language. Among other things, I believe that the adelic viewpoint on geometry should have a consequential role in the geometry of a quantum mechanical spacetime. In one way or another, physics is modeled using functions, and I do not think that reality in its beginingless wisdom picks _where_ these functions are valued.
