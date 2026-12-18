@@ -23,7 +23,7 @@ cv_file: "cv.pdf"
 # Profile links, shown in the sidebar of the About page and at the foot of
 # every page.
 inspire: "https://inspirehep.net/authors/3072814"
-arxiv: "https://arxiv.org/search/?searchtype=author&query=Nevoa%2C+Vinicius"
+arxiv: ""
 scholar: ""
 orcid: ""
 github: "https://github.com/viniciusnevoa"
