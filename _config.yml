@@ -34,7 +34,7 @@ mist: true
 
 # While this says true, search engines are asked to stay away.
 # Change it to false when you are ready to be found.
-draft: true
+draft: false
 
 # ============================================================================
 #  TECHNICAL SETTINGS — nothing below here needs changing.
