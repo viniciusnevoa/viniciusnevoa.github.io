@@ -130,6 +130,17 @@ It joins the top bar by itself. `nav_order` sets its place. Deleting that line t
 
 While `_config.yml` says `draft: true`, search engines are asked to ignore the site. Change it to `false` when you want to be found.
 
+## Visitor numbers
+
+Cloudflare Web Analytics counts visitors without cookies, so the site needs no cookie banner. To turn it on:
+
+1. In the Cloudflare dashboard, open **Web Analytics** and select **Add a site**.
+2. Enter `viniciusnevoa.github.io` as the hostname and select **Done**.
+3. Under **Manage site**, Cloudflare shows a snippet that ends in `{"token": "..."}`. Copy the letters and numbers between the quotation marks after `token`.
+4. Paste them into `cloudflare_analytics: ""` in `_config.yml` and commit.
+
+Visits are counted from then on, under **Web Analytics** in Cloudflare. They take a few minutes to appear. Your own visits are left out in any browser with edit mode on. To stop counting, set `cloudflare_analytics` back to `""`.
+
 ## If something goes wrong
 
 - **GitHub emails you that the build failed.** It is almost always `_config.yml` or `_data/papers.yml`: a missing quotation mark, a missing space after a colon, or an indent that slipped. Open the file's History, see what changed last, and fix or restore it.

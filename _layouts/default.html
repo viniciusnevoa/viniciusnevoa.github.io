@@ -122,5 +122,20 @@
   </div>
 </footer>
 
+{%- assign cf_token = site.cloudflare_analytics | default: "" | strip -%}
+{%- if cf_token != "" %}
+<script>
+  /* Visitor numbers (Cloudflare Web Analytics). A browser with edit mode
+     on is yours, so its visits are not counted. */
+  if (!/\bediting\b/.test(document.documentElement.className)) {
+    var cf = document.createElement("script");
+    cf.defer = true;
+    cf.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    cf.setAttribute("data-cf-beacon", JSON.stringify({ token: {{ cf_token | jsonify }} }));
+    document.body.appendChild(cf);
+  }
+</script>
+{%- endif %}
+
 </body>
 </html>

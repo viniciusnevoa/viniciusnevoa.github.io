@@ -36,6 +36,11 @@ mist: true
 # Change it to false when you are ready to be found.
 draft: false
 
+# Visitor numbers, counted by Cloudflare Web Analytics. Paste the token from
+# the snippet Cloudflare gives you between the quotation marks; see "Visitor
+# numbers" in README.md. Leave it as "" to count nothing.
+cloudflare_analytics: ""
+
 # ============================================================================
 #  TECHNICAL SETTINGS — nothing below here needs changing.
 # ============================================================================
