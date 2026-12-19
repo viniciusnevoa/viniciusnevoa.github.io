@@ -39,7 +39,7 @@ draft: false
 # Visitor numbers, counted by Cloudflare Web Analytics. Paste the token from
 # the snippet Cloudflare gives you between the quotation marks; see "Visitor
 # numbers" in README.md. Leave it as "" to count nothing.
-cloudflare_analytics: ""
+cloudflare_analytics: "c4ef5650a6b5408299c351d755a98844"
 
 # ============================================================================
 #  TECHNICAL SETTINGS — nothing below here needs changing.
